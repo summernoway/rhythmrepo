@@ -3,6 +3,8 @@
 
 EAPI=8
 
+inherit desktop
+
 DESCRIPTION="A cross platform BMS player. Fork of Beatoraja, compiled with LR2 timing Windows with some extra bells and whistles."
 HOMEPAGE="https://github.com/seraxis/lr2oraja-endlessdream"
 SRC_URI="
@@ -67,9 +69,11 @@ export _JAVA_OPTIONS='-Dsun.java2d.opengl=true -Dawt.useSystemAAFontSettings=on 
 JAVAFX_PATH="/usr/lib64/openjfx-11/lib"
 
 # Run the game
-java --module-path "\$JAVAFX_PATH" --add-modules javafx.controls,javafx.fxml -Xms1g -Xmx4g -jar \$USER_DIR/lr2oraja-endlessdream.jar
+java --module-path "\$JAVAFX_PATH" --add-modules javafx.controls,javafx.fxml -Xms1g -Xmx4g -cp \$USER_DIR/lr2oraja-endlessdream.jar:ir/* bms.player.beatoraja.MainLoader
 EOF
 
 	dobin "${T}"/lr2oraja-endless-dream
-
+	make_desktop_entry "lr2oraja-endless-dream" "LR2oraja Endless Dream" \
+	"applications-games" "Game;ArcadeGame;" \
+	"Comment=A cross platform BMS player. Fork of Beatoraja, compiled with LR2 timing Windows with some extra bells and whistles."
 }

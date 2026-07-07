@@ -3,6 +3,8 @@
 
 EAPI=8
 
+inherit desktop
+
 DESCRIPTION="A cross platform BMS player. Fork of Beatoraja, compiled with LR2 timing Windows."
 HOMEPAGE="https://github.com/wcko87/lr2oraja/releases/tag/build${PV}"
 SRC_URI="
@@ -67,9 +69,10 @@ export _JAVA_OPTIONS='-Dsun.java2d.opengl=true -Dawt.useSystemAAFontSettings=on 
 JAVAFX_PATH="/usr/lib64/openjfx-11/lib"
 
 # Run the game
-java --module-path "\$JAVAFX_PATH" --add-modules javafx.controls,javafx.fxml -Xms1g -Xmx4g -jar \$USER_DIR/lr2oraja.jar
+java --module-path "\$JAVAFX_PATH" --add-modules javafx.controls,javafx.fxml -Xms1g -Xmx4g -cp \$USER_DIR/lr2oraja.jar:ir/* bms.player.beatoraja.MainLoader
 EOF
 
 	dobin "${T}"/lr2oraja
+	make_desktop_entry "lr2oraja" "LR2oraja" "applications-games" "Game;ArcadeGame;" "Comment=A cross platform BMS player. Fork of Beatoraja, compiled with LR2 timing Windows."
 
 }

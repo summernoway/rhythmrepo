@@ -3,6 +3,8 @@
 
 EAPI=8
 
+inherit desktop
+
 DESCRIPTION="A cross platform BMS player."
 HOMEPAGE="https://github.com/exch-bms2/beatoraja"
 SRC_URI="https://mocha-repository.info/download/beatoraja0.8.8-modernchic.zip"
@@ -62,9 +64,9 @@ export _JAVA_OPTIONS='-Dsun.java2d.opengl=true -Dawt.useSystemAAFontSettings=on 
 JAVAFX_PATH="/usr/lib64/openjfx-11/lib"
 
 # Run the game
-java --module-path "\$JAVAFX_PATH" --add-modules javafx.controls,javafx.fxml -Xms1g -Xmx4g -jar /opt/beatoraja/beatoraja.jar
+java --module-path "\$JAVAFX_PATH" --add-modules javafx.controls,javafx.fxml -Xms1g -Xmx4g -cp \$USER_DIR/beatoraja.jar:ir/* bms.player.beatoraja.MainLoader
 EOF
 	
 	dobin "${T}"/beatoraja
-
+	make_desktop_entry "beatoraja" "beatoraja" "applications-games" "Game;ArcadeGame;" "Comment= A cross platform BMS player."
 }
