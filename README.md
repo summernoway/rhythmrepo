@@ -4,7 +4,7 @@
 
 ```
 emerge -av app-eselect/eselect-repository
-eselect repository add rhythmrepo git https://codeberg.org.rhythmrepo.git
+eselect repository add rhythmrepo git https://codeberg.org/summernoway/rhythmrepo.git
 emaint sync -r rhythmrepo
 ```
 or 
