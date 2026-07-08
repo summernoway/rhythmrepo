@@ -25,3 +25,4 @@ Note that you would likely have to unmask the package.
 
 - jportaudio support for beatoraja + forks
 - add stepmania/itgmania/outfox
+- write documentation for packages, e.g. how i have file paths configured.
