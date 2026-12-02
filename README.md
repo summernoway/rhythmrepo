@@ -1,5 +1,9 @@
 # Gentoo Linux Ebuild Overlay for Rhythm Games.
 
+## NOTE
+
+Anything that requires beatoraja 0.8.8 is currently unavailable. Due to upstream changes. See https://mocha-repository.info/download
+
 ### How to install?
 
 ```
